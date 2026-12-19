@@ -1489,7 +1489,140 @@ def assemble_pdfs(spread_paths: list[Path], all_real: bool) -> None:
                 add_trimmed_kdp(Image.open(ppath).convert("RGB"), is_r)
             kdoc.save(PRINT_DIR / "book_1_ebook_kdp_8.5x8.5_no_bleed.pdf", deflate=True)
             kdoc.close()
+
+            # 6. Fixed-Layout EPUB 3 for Amazon KDP eBook direct upload (no GGKEY)
+            build_kdp_fixed_layout_epub(spread_paths)
     print(f"Saved PDFs to {PRINT_DIR} (all_real={all_real})")
+
+
+def build_kdp_fixed_layout_epub(spread_paths: list[Path]) -> Path:
+    """Build an Amazon KDP-compatible Fixed-Layout EPUB 3 (1600x1600 px pre-paginated pages)."""
+    import io
+    import zipfile
+
+    PRINT_DIR.mkdir(parents=True, exist_ok=True)
+    epub_path = PRINT_DIR / "book_1_ebook_kdp_fixed_layout.epub"
+    kdp_p2 = INTERIOR_DIR / "page_02_copyright_kdp.png"
+    p2_src = kdp_p2 if kdp_p2.exists() else INTERIOR_DIR / "page_02_copyright.png"
+
+    page_specs: list[tuple[int, Image.Image, str]] = []
+
+    def trim_1600(im_obj: Image.Image, is_right: bool) -> Image.Image:
+        crop_box = (0, 38, 2550, 2588) if is_right else (38, 38, 2588, 2588)
+        return im_obj.crop(crop_box).resize((1600, 1600), Image.Resampling.LANCZOS)
+
+    page_specs.append((1, trim_1600(Image.open(INTERIOR_DIR / "page_01_title.png").convert("RGB"), True), "Title Page"))
+    page_specs.append((2, trim_1600(Image.open(p2_src).convert("RGB"), False), "Copyright & Dedication"))
+    page_specs.append((3, trim_1600(Image.open(INTERIOR_DIR / "page_03_welcome.png").convert("RGB"), True), "Welcome"))
+
+    pnum = 4
+    for sp_idx, sp in enumerate(spread_paths):
+        sp_im = Image.open(sp).convert("RGB")
+        title = SPREADS[sp_idx]["title"]
+        page_specs.append((pnum, trim_1600(sp_im.crop((0, 0, PAGE_W, PAGE_H)), False), f"{title} (Text)"))
+        page_specs.append((pnum + 1, trim_1600(sp_im.crop((SPREAD_W - PAGE_W, 0, SPREAD_W, PAGE_H)), True), f"{title} (Art)"))
+        pnum += 2
+
+    page_specs.append((26, trim_1600(Image.open(INTERIOR_DIR / "page_26_review.png").convert("RGB"), False), "Interactive Review"))
+    page_specs.append((27, trim_1600(Image.open(INTERIOR_DIR / "page_27_parent_notes.png").convert("RGB"), True), "Note for Parents & Sources"))
+    page_specs.append((28, trim_1600(Image.open(INTERIOR_DIR / "page_28_back_page.png").convert("RGB"), False), "About Qamar Kids"))
+
+    manifest_items = [
+        '<item id="nav" href="toc.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
+        '<item id="cover-img" href="images/cover.jpg" media-type="image/jpeg" properties="cover-image"/>',
+    ]
+    spine_items = []
+    nav_links = [
+        '<li><a href="xhtml/page_01.xhtml">Title Page</a></li>',
+        '<li><a href="xhtml/page_03.xhtml">Good Morning, Little Believer!</a></li>',
+    ]
+
+    with zipfile.ZipFile(epub_path, "w") as zf:
+        zf.writestr("mimetype", "application/epub+zip", compress_type=zipfile.ZIP_STORED)
+        zf.writestr(
+            "META-INF/container.xml",
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">\n'
+            '  <rootfiles>\n'
+            '    <rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/>\n'
+            '  </rootfiles>\n'
+            '</container>\n',
+            compress_type=zipfile.ZIP_DEFLATED,
+        )
+        zf.writestr("OEBPS/images/cover.jpg", (COVERS_DIR / "kindle_ebook_cover.jpg").read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+
+        for num, im_sq, label in page_specs:
+            pid = f"{num:02d}"
+            buf = io.BytesIO()
+            im_sq.save(buf, format="JPEG", quality=90, optimize=True)
+            zf.writestr(f"OEBPS/images/page_{pid}.jpg", buf.getvalue(), compress_type=zipfile.ZIP_DEFLATED)
+
+            xhtml = (
+                '<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<!DOCTYPE html>\n'
+                '<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">\n'
+                '<head>\n'
+                '  <meta charset="utf-8"/>\n'
+                f'  <title>{html.escape(label)}</title>\n'
+                '  <meta name="viewport" content="width=1600, height=1600"/>\n'
+                '  <style>html,body{margin:0;padding:0;width:1600px;height:1600px;overflow:hidden;background:#FAF5E6;}'
+                'img{display:block;width:1600px;height:1600px;}</style>\n'
+                '</head>\n'
+                f'<body><img src="../images/page_{pid}.jpg" alt="{html.escape(label)}"/></body>\n'
+                '</html>\n'
+            )
+            zf.writestr(f"OEBPS/xhtml/page_{pid}.xhtml", xhtml.encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED)
+
+            manifest_items.append(f'<item id="img-{pid}" href="images/page_{pid}.jpg" media-type="image/jpeg"/>')
+            manifest_items.append(f'<item id="page-{pid}" href="xhtml/page_{pid}.xhtml" media-type="application/xhtml+xml"/>')
+            spread_side = "page-spread-right" if (num % 2 == 1) else "page-spread-left"
+            spine_items.append(f'<itemref idref="page-{pid}" properties="{spread_side}"/>')
+            if 4 <= num <= 24 and num % 2 == 0:
+                nav_links.append(f'<li><a href="xhtml/page_{pid}.xhtml">{html.escape(label.replace(" (Text)", ""))}</a></li>')
+
+        nav_links.append('<li><a href="xhtml/page_26.xhtml">Can You Say Them With Me?</a></li>')
+        nav_links.append('<li><a href="xhtml/page_27.xhtml">A Note for Parents &amp; Authentic Sources</a></li>')
+
+        toc_xhtml = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<!DOCTYPE html>\n'
+            '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="en" lang="en">\n'
+            '<head><meta charset="utf-8"/><title>Table of Contents</title></head>\n'
+            '<body>\n'
+            '  <nav epub:type="toc" id="toc">\n'
+            '    <h1>My First Words of Sunnah</h1>\n'
+            f'    <ol>\n      {"".join(nav_links)}\n    </ol>\n'
+            '  </nav>\n'
+            '</body>\n'
+            '</html>\n'
+        )
+        zf.writestr("OEBPS/toc.xhtml", toc_xhtml.encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED)
+
+        content_opf = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="pub-id" '
+            'prefix="rendition: http://www.idpf.org/vocab/rendition/#">\n'
+            '  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">\n'
+            '    <dc:identifier id="pub-id">urn:uuid:7c6d3c2e-8a39-4f7c-b8d9-978933466494</dc:identifier>\n'
+            '    <dc:title>My First Words of Sunnah</dc:title>\n'
+            '    <dc:creator>Mohamed Ibrahim</dc:creator>\n'
+            '    <dc:publisher>Qamar Kids</dc:publisher>\n'
+            '    <dc:language>en</dc:language>\n'
+            '    <meta property="dcterms:modified">2026-12-19T10:15:00Z</meta>\n'
+            '    <meta property="rendition:layout">pre-paginated</meta>\n'
+            '    <meta property="rendition:orientation">auto</meta>\n'
+            '    <meta property="rendition:spread">landscape</meta>\n'
+            '    <meta name="cover" content="cover-img"/>\n'
+            '  </metadata>\n'
+            '  <manifest>\n    '
+            + "\n    ".join(manifest_items)
+            + '\n  </manifest>\n  <spine>\n    '
+            + "\n    ".join(spine_items)
+            + '\n  </spine>\n</package>\n'
+        )
+        zf.writestr("OEBPS/content.opf", content_opf.encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED)
+    print(f"Saved Fixed-Layout EPUB 3 to {epub_path}")
+    return epub_path
 
 
 def main() -> None:
@@ -1497,6 +1630,10 @@ def main() -> None:
 
     ensure_fonts()
     tmp_root = ROOT / "_tmp_build"
+    if "--build-kdp-epub" in sys.argv:
+        spread_paths = [INTERIOR_DIR / f"{sp['slug']}.png" for sp in SPREADS]
+        build_kdp_fixed_layout_epub(spread_paths)
+        return
     if "--kdp-no-ggkey" in sys.argv:
         print("Building KDP-only Page 2 (no GGKEY) and updating KDP Print & eBook PDFs...")
         tmp_root.mkdir(parents=True, exist_ok=True)
