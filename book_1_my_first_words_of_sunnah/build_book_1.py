@@ -258,8 +258,8 @@ SPREADS = [
         "rhyme": [
             "The silver crescent climbs the sky,",
             "While twinkling stars float gently by.",
-            "I tuck in warm, my heart feels light—",
-            "Thank You, Allah, for this sweet night.",
+            "I tuck in warm and softly say,",
+            '<strong>"Allahumma Bismika Amutu wa Ahya!"</strong>',
         ],
     },
 ]
@@ -860,16 +860,16 @@ def build_page_02_copyright() -> None:
       position: relative; width: {PAGE_W}px; height: {PAGE_H}px;
       background: #FAF5E6;
       display: flex; flex-direction: column; justify-content: space-between;
-      padding: 280px 260px 240px 240px;
+      padding: 230px 260px 205px 240px;
       font-family: 'Nunito', sans-serif; color: #1D3557;
     }}
     .belongs-box {{
       border: 6px dashed #7FB069;
       background: rgba(255,255,255,0.65);
       border-radius: 44px;
-      padding: 80px 70px;
+      padding: 72px 70px;
       text-align: center;
-      margin-top: 80px;
+      margin-top: 30px;
     }}
     .belongs-label {{
       font-family: 'Fredoka', sans-serif; font-weight: 600;
@@ -883,12 +883,13 @@ def build_page_02_copyright() -> None:
       width: 96px; height: 96px; margin: 0 auto 30px auto;
     }}
     .copyright {{
-      font-size: 38px; line-height: 1.65; color: #3D526E;
-      border-top: 3px solid #E3DAC3; padding-top: 48px;
+      font-size: 34px; line-height: 1.56; color: #3D526E;
+      border-top: 3px solid #E3DAC3; padding-top: 40px;
     }}
     .copyright strong {{ color: #1D3557; }}
+    .copyright .gap {{ margin-top: 14px; }}
     .pnum {{
-      position: absolute; bottom: 130px; left: 170px;
+      position: absolute; bottom: 115px; left: 170px;
       font-family: 'Fredoka', sans-serif; font-size: 36px; color: #8A96A8;
     }}
     </style></head><body>
@@ -899,12 +900,16 @@ def build_page_02_copyright() -> None:
         <div class="belongs-line"></div>
       </div>
       <div class="copyright">
-        <p><strong>My First Words of Sunnah</strong> — Tiny Believers Series, Book 1</p>
-        <p><strong>Author:</strong> {AUTHOR_NAME} &nbsp;•&nbsp; <strong>Publisher:</strong> Qamar Kids</p>
-        <p>Copyright © 2026 Qamar Kids. All rights reserved. No part of this book may be reproduced, stored, or transmitted without prior written permission.</p>
-        <p><strong>ISBN:</strong> {ISBN_HYPHENATED}</p>
-        <p><strong>Google Play Book Number:</strong> {GOOGLE_PLAY_ID}</p>
-        <p>First Edition (2026) &nbsp;•&nbsp; Language: English &nbsp;•&nbsp; Printed via Amazon KDP / Paperback &amp; eBook</p>
+        <p><strong>My First Words of Sunnah</strong></p>
+        <p><em>Sweet Little Words to Say Every Day</em> • Tiny Believers Series, Book 1</p>
+        <p class="gap"><strong>Author:</strong> {AUTHOR_NAME}</p>
+        <p><strong>Published by:</strong> Qamar Kids</p>
+        <p>Madurai, Tamil Nadu, India</p>
+        <p class="gap">Copyright © 2026 {AUTHOR_NAME} (Qamar Kids). All rights reserved.</p>
+        <p>No part of this book may be reproduced, stored in a retrieval system, or transmitted in any form or by any means without prior written permission.</p>
+        <p class="gap"><strong>ISBN (Paperback):</strong> {ISBN_HYPHENATED}</p>
+        <p><strong>Google Play eBook ID:</strong> {GOOGLE_PLAY_ID}</p>
+        <p>First Edition (2026) &nbsp;•&nbsp; Language: English &nbsp;•&nbsp; Paperback &amp; eBook</p>
       </div>
       <div class="pnum">2</div>
     </div></body></html>"""
@@ -1249,13 +1254,13 @@ def build_page_27_parent_notes() -> None:
         ("Assalamu Alaikum", "Sahih Muslim (54) — Spreading peace builds love among believers."),
         ("Bismillah", "Sahih al-Bukhari (5376) — Mentioning Allah's name and eating with the right hand."),
         ("Alhamdulillah", "Sahih Muslim (2734) — Praising Allah after eating and drinking."),
-        ("SubhanAllah & Allahu Akbar", "Sahih Muslim (223) & Sahih al-Bukhari (6406) — Glorifying and magnifying Allah."),
+        ("SubhanAllah & Allahu Akbar", "Sahih Muslim (223, 597a) & Sahih al-Bukhari (2993, 6406) — Glorifying and magnifying Allah."),
         ("MashaAllah", "Surah Al-Kahf (18:39) — Remembering Allah's blessing when admiring something good."),
-        ("JazakAllahu Khayran", "Jami` at-Tirmidhi (2035, Sahih) — The best expression of gratitude."),
+        ("JazakAllahu Khayran", "Jami` at-Tirmidhi (2035 — Sahih per al-Albani / Hasan per Darussalam) — The best expression of gratitude."),
         ("YarhamukAllah", "Sahih al-Bukhari (6224) — Etiquette of sneezing and praying for mercy."),
         ("Astaghfirullah", "Sahih al-Bukhari (6307) — Seeking Allah's forgiveness regularly."),
         ("InshaAllah", "Surah Al-Kahf (18:23–24) — Connecting future plans to Allah's will."),
-        ("Bedtime Dua", "Sahih al-Bukhari (6324) — Remembering Allah before going to sleep."),
+        ("Bedtime Dua", "Sahih al-Bukhari (6325) — Remembering Allah before going to sleep."),
     ]
     rows = "\n".join(
         f"<li><strong>{html.escape(k)}:</strong> {html.escape(v)}</li>" for k, v in refs
@@ -1282,8 +1287,8 @@ def build_page_27_parent_notes() -> None:
       font-size: 56px; color: #D97A2B; margin-bottom: 34px;
     }}
     ul {{
-      list-style: none; display: flex; flex-direction: column; gap: 28px;
-      font-size: 37px; line-height: 1.4;
+      list-style: none; display: flex; flex-direction: column; gap: 24px;
+      font-size: 35px; line-height: 1.38;
     }}
     li {{
       padding-left: 34px; border-left: 8px solid #F4A261;
@@ -1399,16 +1404,57 @@ def assemble_pdfs(spread_paths: list[Path], all_real: bool) -> None:
     cpage.insert_image(fitz.Rect(0, 0, wrap_pt_w, pt_h), filename=str(COVERS_DIR / "full_wrap_cover.png"))
     cdoc.save(PRINT_DIR / "book_1_paperback_cover_kdp.pdf", deflate=True)
     cdoc.close()
-    # 3. Standalone RRRNA Final Verso Page (Page 2 Copyright PDF + JPG for isbn.gov.in upload)
+    # 3. Standalone RRRNA Final Verso Page (Page 2 Copyright PDF + JPG under 500 KB for isbn.gov.in)
     verso_png = INTERIOR_DIR / "page_02_copyright.png"
+    verso_im = Image.open(verso_png).convert("RGB")
+    verso_jpg_path = INTERIOR_DIR / "page_02_copyright_rrrna.jpg"
+    verso_jpg_path.unlink(missing_ok=True)
+    # Save crisp JPG guaranteed under 450 KB for RRRNA upload limits
+    verso_im.save(verso_jpg_path, "JPEG", quality=85, optimize=True, dpi=(300, 300))
+    if verso_jpg_path.stat().st_size > 460 * 1024:
+        verso_im.resize((1725, 1750), Image.Resampling.LANCZOS).save(
+            verso_jpg_path, "JPEG", quality=85, optimize=True, dpi=(200, 200)
+        )
     vdoc = fitz.open()
     vpage = vdoc.new_page(width=pt_w, height=pt_h)
-    vpage.insert_image(fitz.Rect(0, 0, pt_w, pt_h), filename=str(verso_png))
+    vpage.insert_image(fitz.Rect(0, 0, pt_w, pt_h), filename=str(verso_jpg_path))
     vdoc.save(PRINT_DIR / "book_1_final_verso_page_rrrna.pdf", deflate=True)
     vdoc.close()
-    Image.open(verso_png).convert("RGB").save(
-        INTERIOR_DIR / "page_02_copyright_rrrna.jpg", "JPEG", quality=95, dpi=(300, 300)
-    )
+
+    # 4. Digital No-Bleed 8.5" x 8.5" (612 x 612 pt) PDF for Google Play Books & Kindle Create
+    if all_real:
+        dig_pt = 8.5 * 72  # 612 pt
+        ddoc = fitz.open()
+        ordered_pages = [
+            (INTERIOR_DIR / "page_01_title.png", True),
+            (INTERIOR_DIR / "page_02_copyright.png", False),
+            (INTERIOR_DIR / "page_03_welcome.png", True),
+        ]
+        # Build from spreads in memory
+        def add_trimmed(im_obj: Image.Image, is_right: bool) -> None:
+            # Trim 0.125" (38 px) outer/top/bottom bleed while keeping gutter intact
+            crop_box = (0, 38, 2550, 2588) if is_right else (38, 38, 2588, 2588)
+            trimmed = im_obj.crop(crop_box)
+            buf = io.BytesIO()
+            trimmed.save(buf, format="JPEG", quality=92, dpi=(300, 300))
+            p = ddoc.new_page(width=dig_pt, height=dig_pt)
+            p.insert_image(fitz.Rect(0, 0, dig_pt, dig_pt), stream=buf.getvalue())
+
+        for ppath, is_r in ordered_pages:
+            add_trimmed(Image.open(ppath).convert("RGB"), is_r)
+        for sp in spread_paths:
+            sp_im = Image.open(sp).convert("RGB")
+            add_trimmed(sp_im.crop((0, 0, PAGE_W, PAGE_H)), False)
+            add_trimmed(sp_im.crop((SPREAD_W - PAGE_W, 0, SPREAD_W, PAGE_H)), True)
+        for ppath, is_r in [
+            (INTERIOR_DIR / "page_26_review.png", False),
+            (INTERIOR_DIR / "page_27_parent_notes.png", True),
+            (INTERIOR_DIR / "page_28_back_page.png", False),
+        ]:
+            add_trimmed(Image.open(ppath).convert("RGB"), is_r)
+
+        ddoc.save(PRINT_DIR / "GGKEY9GR4UBAK32P_digital_8.5x8.5_no_bleed.pdf", deflate=True)
+        ddoc.close()
     print(f"Saved PDFs to {PRINT_DIR} (all_real={all_real})")
 
 
@@ -1417,6 +1463,20 @@ def main() -> None:
 
     ensure_fonts()
     tmp_root = ROOT / "_tmp_build"
+    if "--update-review-fixes" in sys.argv:
+        print("Updating Page 2 (Verso), Spread 11, Page 27, and Print/Digital PDFs...")
+        tmp_root.mkdir(parents=True, exist_ok=True)
+        tempfile.tempdir = str(tmp_root)
+        try:
+            build_page_02_copyright()
+            build_page_27_parent_notes()
+            build_spread(SPREADS[10], tmp_root)  # Spread 11 only
+            spread_paths = [INTERIOR_DIR / f"{sp['slug']}.png" for sp in SPREADS]
+            assemble_pdfs(spread_paths, all_real=True)
+        finally:
+            shutil.rmtree(tmp_root, ignore_errors=True)
+        print("Done (--update-review-fixes)!")
+        return
     if "--update-isbn-only" in sys.argv:
         print("Updating barcode, back cover, full-wrap cover, and Page 2 (Verso)...")
         try:

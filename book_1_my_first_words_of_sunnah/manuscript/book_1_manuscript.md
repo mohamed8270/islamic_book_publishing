@@ -40,13 +40,17 @@
 - **Page 2 (Left) — Copyright & Ownership Page (Final Verso Page)**
   - Top Box: `This book belongs to: ____________________`
   - Copyright block:
-    - `My First Words of Sunnah — Tiny Believers Series, Book 1`
+    - `My First Words of Sunnah`
+    - `Sweet Little Words to Say Every Day`
+    - `Tiny Believers Series, Book 1`
     - `Author: Mohamed Ibrahim`
-    - `Copyright © 2026 Qamar Kids. All rights reserved.`
-    - `Published by Qamar Kids. No part of this book may be reproduced, stored, or transmitted without prior written permission.`
-    - `ISBN: 978-93-346-6494-2`
-    - `Google Play Book Number: GGKEY:9GR4UBAK32P`
-    - `First Edition (2026) • Language: English • Paperback / eBook`
+    - `Published by: Qamar Kids`
+    - `Madurai, Tamil Nadu, India`
+    - `Copyright © 2026 Mohamed Ibrahim (Qamar Kids). All rights reserved.`
+    - `No part of this book may be reproduced, stored in a retrieval system, or transmitted in any form or by any means without prior written permission.`
+    - `ISBN (Paperback): 978-93-346-6494-2`
+    - `Google Play eBook ID: GGKEY:9GR4UBAK32P`
+    - `First Edition (2026) • Language: English • Paperback & eBook`
 - **Page 3 (Right) — Welcome Page**
   - Text:
     > The sun peeks up, the sky turns bright,
@@ -130,7 +134,7 @@
     - Arabic: اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا | *Allahumma Bismika Amutu wa Ahya* — *"In Your name, O Allah, I sleep and I wake"*
     - Rhyme:
       > The silver crescent climbs the sky, While twinkling stars float gently by.
-      > I tuck in warm, my heart feels light— Thank You, Allah, for this sweet night.
+      > I tuck in warm and softly say, **"Allahumma Bismika Amutu wa Ahya!"**
     - Scene: Serene nighttime bedroom in deep-navy & buttercream moonlight; toddler tucked under sage-green patchwork quilt with gold stars, glowing lantern, golden crescent moon outside arched window.
 
 ### Back Matter (Pages 26–28)
@@ -151,12 +155,12 @@
   - Assalamu Alaikum — Sahih Muslim (54)
   - Bismillah — Sahih al-Bukhari (5376)
   - Alhamdulillah — Sahih Muslim (2734)
-  - SubhanAllah & Allahu Akbar — Sahih Muslim (223) & Sahih al-Bukhari (6406)
+  - SubhanAllah & Allahu Akbar — Sahih Muslim (223, 597a) & Sahih al-Bukhari (2993, 6406)
   - MashaAllah — Surah Al-Kahf (18:39)
-  - JazakAllahu Khayran — Jami` at-Tirmidhi (2035, Sahih)
+  - JazakAllahu Khayran — Jami` at-Tirmidhi (2035 — Sahih per al-Albani / Hasan per Darussalam)
   - YarhamukAllah — Sahih al-Bukhari (6224)
   - Astaghfirullah — Sahih al-Bukhari (6307)
   - InshaAllah — Surah Al-Kahf (18:23–24)
-  - Bedtime Dua — Sahih al-Bukhari (6324)
+  - Bedtime Dua — Sahih al-Bukhari (6325)
 - **Page 28 (Left) — Qamar Kids Back Page**
   - Logo, Tagline (*Growing Little Hearts with Faith & Joy*), *Coming Next: Book 2: Allah Made Everything Around Me* (No website reference).
