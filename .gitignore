@@ -1,0 +1,19 @@
+# Production-ready print deliverables (regenerated locally via build_book_1.py)
+print_ready/
+**/print_ready/
+
+# Sensitive personal & taxation documents (never commit to public repositories)
+foreign_taxation/
+
+# Temporary build directories & caches
+_tmp_build/
+**/_tmp_build/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
