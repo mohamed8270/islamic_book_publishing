@@ -1,6 +1,7 @@
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 from PIL import Image
@@ -226,137 +227,276 @@ def build_promo_01_launch(tmp_root: Path) -> None:
     render_banner(html_str, HERE / "promo_01_launch_announcement.png", tmp_root)
 
 
-def build_promo_02_peek_inside(tmp_root: Path) -> None:
-    """Editorial 'Peek Inside' banner showcasing a real open storybook spread + Arabic word badges."""
-    sp1_uri = (INTERIOR_DIR / "spread_01_assalamu_alaikum.png").resolve().as_uri()
+def build_promo_02_book_selling(tmp_root: Path) -> None:
+    """Combined Promo 1 + Promo 3 design: physical book mockup, price, features, platform badges & direct contact."""
+    bg_uri = (COVERS_RAW / "back_cover_art.jpg").resolve().as_uri()
     fc_uri = (COVERS_DIR / "front_cover.png").resolve().as_uri()
+
+    amazon_svg = """<svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <circle cx="18" cy="18" r="17" fill="#1D3557"/>
+      <path d="M9 21 C14 25.5 22 25.5 27 20.5" fill="none" stroke="#F4A261" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M24.5 19.8 L27.5 20.3 L26.6 23.3" fill="none" stroke="#F4A261" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="18" y="17" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="13" fill="#FFFFFF">a</text>
+    </svg>"""
+
+    gplay_svg = """<svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <circle cx="18" cy="18" r="17" fill="#E8F4F8" stroke="#4EA8DE" stroke-width="1.5"/>
+      <path d="M12 10 L26 18 L12 26 Z" fill="#4EA8DE"/>
+      <path d="M12 10 L20 18 L12 26 Z" fill="#7FB069"/>
+      <path d="M20 18 L26 18 L12 26 Z" fill="#F4A261"/>
+    </svg>"""
+
+    ingram_svg = """<svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <circle cx="18" cy="18" r="17" fill="#EDF6EA" stroke="#7FB069" stroke-width="1.5"/>
+      <path d="M18 7 L20.4 15.6 L29 18 L20.4 20.4 L18 29 L15.6 20.4 L7 18 L15.6 15.6 Z" fill="#D97A2B"/>
+      <circle cx="18" cy="18" r="3.2" fill="#1D3557"/>
+    </svg>"""
+
+    phone_svg = """<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.27.2 2.48.57 3.6a1 1 0 0 1-.25 1L6.6 10.8z" fill="#4F8339"/>
+    </svg>"""
+
+    mail_svg = """<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <rect x="2" y="4" width="20" height="16" rx="3" fill="none" stroke="#D97A2B" stroke-width="2.2"/>
+      <path d="M3 6 L12 13 L21 6" fill="none" stroke="#D97A2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>"""
+
     html_str = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
     {font_face_css()}
     .canvas {{
       position: relative; width: {W}px; height: {H}px;
-      background: linear-gradient(180deg, #EDF6EA 0%, #FAF5E6 48%, #FAF5E6 100%);
-      display: flex; flex-direction: column; align-items: center;
-      padding: 62px 58px 52px 58px;
+      background: url('{bg_uri}') center/cover no-repeat;
+      display: flex; flex-direction: column;
       font-family: 'Nunito', sans-serif; color: #1D3557;
     }}
-    .eyebrow {{
-      font-family: 'Fredoka', sans-serif; font-weight: 700;
-      font-size: 21px; letter-spacing: 2.2px; text-transform: uppercase;
-      color: #4F8339; background: #FFFFFF;
-      border: 2px solid #7FB069; border-radius: 999px;
-      padding: 8px 24px; margin-bottom: 22px;
-    }}
-    .headline {{
-      font-family: 'Fredoka', sans-serif; font-weight: 700;
-      font-size: 56px; line-height: 1.1; text-align: center;
-      color: #1D3557; margin-bottom: 14px;
-    }}
-    .headline span {{ color: #D97A2B; }}
-    .sub {{
-      font-size: 24px; font-weight: 700; color: #4A5D73;
-      text-align: center; margin-bottom: 36px;
-    }}
-    .book-open {{
+    .hero {{
       position: relative;
-      width: 960px; height: 487px;
-      border-radius: 14px; overflow: hidden;
-      background: #FFFFFF;
-      border: 3px solid #E2D9C5;
-      box-shadow: 0 22px 44px rgba(29,53,87,0.18);
-      margin-bottom: 38px;
-    }}
-    .book-open img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
-    .gutter-shadow {{
-      position: absolute; top: 0; bottom: 0; left: 50%; width: 34px;
-      transform: translateX(-50%);
-      background: linear-gradient(90deg, rgba(29,53,87,0) 0%, rgba(29,53,87,0.14) 50%, rgba(29,53,87,0) 100%);
-      pointer-events: none;
-    }}
-    .words-title {{
-      font-family: 'Fredoka', sans-serif; font-weight: 700;
-      font-size: 26px; color: #1D3557; margin-bottom: 18px;
-    }}
-    .words-grid {{
-      width: 100%;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
-      margin-bottom: 36px;
-    }}
-    .wcard {{
-      background: #FFFFFF; border-radius: 22px; padding: 16px 22px;
-      border: 2.5px solid #4EA8DE;
+      height: 540px; width: 100%;
+      background: #1D3557;
+      padding: 46px 56px 40px 56px;
       display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 6px solid #F4A261;
+    }}
+    .hero-left {{
+      width: 530px; z-index: 2;
+      display: flex; flex-direction: column; align-items: flex-start;
+    }}
+    .eyebrow {{
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(250, 245, 230, 0.12);
+      border: 1.5px solid #F4A261; border-radius: 999px;
+      padding: 7px 18px;
+      font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 18px;
+      color: #F4A261; letter-spacing: 0.6px; margin-bottom: 18px;
+    }}
+    .hero-h {{
+      font-family: 'Fredoka', sans-serif; font-weight: 700;
+      font-size: 50px; line-height: 1.08; color: #FAF5E6; margin-bottom: 12px;
+    }}
+    .hero-h span {{ color: #F4A261; }}
+    .hero-sub {{
+      font-size: 21px; font-weight: 700; color: #D7E2EE; margin-bottom: 24px;
+    }}
+    .price-card {{
+      width: 100%;
+      background: #FFF8E7;
+      border: 3px solid #F4A261; border-radius: 22px;
+      padding: 16px 22px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+    }}
+    .p-col {{ display: flex; flex-direction: column; }}
+    .p-lbl {{
+      font-family: 'Fredoka', sans-serif; font-weight: 600;
+      font-size: 16px; text-transform: uppercase; letter-spacing: 0.8px; color: #4F8339;
+    }}
+    .p-val {{
+      font-family: 'Fredoka', sans-serif; font-weight: 700;
+      font-size: 34px; color: #1D3557; line-height: 1.15;
+    }}
+    .p-val span {{ color: #D97A2B; }}
+    .p-div {{ width: 2px; height: 54px; background: #DFD5BC; }}
+    .p-col.ebook .p-lbl {{ color: #2A7FAF; }}
+    .p-col.ebook .p-val {{ font-size: 28px; }}
+    .book-wrap {{
+      position: relative; width: 410px; height: 416px;
+      margin-top: 28px; z-index: 3;
+    }}
+    .book-shadow {{
+      position: absolute; bottom: -20px; left: 18px; right: 8px; height: 34px;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0) 72%);
+    }}
+    .book-mockup {{
+      position: relative; width: 398px; height: 404px;
+      border-radius: 8px 16px 16px 8px; overflow: hidden;
+      transform: rotate(2deg);
+      box-shadow:
+        -10px 0 0 #E5DCC8,
+        -14px 2px 0 #C5B99E,
+        0 20px 42px rgba(0,0,0,0.34);
+      border: 2px solid rgba(255,255,255,0.4);
+    }}
+    .book-mockup::after {{
+      content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 18px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.14) 0%, rgba(255,255,255,0.24) 45%, rgba(0,0,0,0) 100%);
+    }}
+    .book-mockup img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
+    .body-area {{
+      flex: 1; padding: 34px 56px 40px 56px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }}
+    .sec-hdr {{
+      font-family: 'Fredoka', sans-serif; font-weight: 700;
+      font-size: 26px; color: #1D3557; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between;
+    }}
+    .sec-hdr span.isbn {{ font-size: 18px; font-weight: 700; color: #4F8339; }}
+    .feat-grid {{
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+      margin-bottom: 22px;
+    }}
+    .fcard {{
+      background: rgba(255, 255, 255, 0.90);
+      border: 2px solid #DCE7D6; border-left: 7px solid #7FB069;
+      border-radius: 18px; padding: 15px 18px;
+      display: flex; align-items: center; gap: 14px;
       box-shadow: 0 4px 12px rgba(29,53,87,0.05);
     }}
-    .wcard.marigold {{ border-color: #F4A261; }}
-    .wcard.sage {{ border-color: #7FB069; }}
-    .wcard .en {{ font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 24px; color: #1D3557; }}
-    .wcard .mean {{ font-size: 17px; font-weight: 700; color: #546A7B; }}
-    .wcard .ar {{ font-family: 'Amiri', serif; font-weight: 700; font-size: 36px; color: #2A7FAF; direction: rtl; }}
-    .wcard.marigold .ar {{ color: #D97A2B; }}
-    .wcard.sage .ar {{ color: #4F8339; }}
-    .footer {{
-      width: 100%; margin-top: auto;
+    .fcard.marigold {{ border-color: #F4D8BE; border-left-color: #F4A261; }}
+    .fcard.teal {{ border-color: #CBE5F4; border-left-color: #4EA8DE; }}
+    .chk {{ width: 32px; height: 32px; flex-shrink: 0; }}
+    .ft {{ font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 21px; color: #1D3557; line-height: 1.15; }}
+    .fs {{ font-size: 16px; font-weight: 700; color: #546A7B; margin-top: 2px; }}
+    .avail-box {{
       background: rgba(255,255,255,0.88);
-      border: 2.5px solid #E2D9C5; border-radius: 24px;
-      padding: 16px 24px;
+      border: 2px solid #E2D9C5; border-radius: 20px;
+      padding: 16px 22px; margin-bottom: 22px;
+    }}
+    .avail-lbl {{
+      font-family: 'Fredoka', sans-serif; font-weight: 700;
+      font-size: 19px; color: #4A5D73; margin-bottom: 12px;
+      text-transform: uppercase; letter-spacing: 1px;
+    }}
+    .platforms {{
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px;
+    }}
+    .plat {{
+      background: #FAF5E6; border: 2px solid #D9CEB8; border-radius: 14px;
+      padding: 10px 14px;
+      display: flex; align-items: center; gap: 11px;
+    }}
+    .plat-ico {{ width: 34px; height: 34px; flex-shrink: 0; }}
+    .plat-name {{ font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 18px; color: #1D3557; line-height: 1.1; }}
+    .plat-sub {{ font-size: 13.5px; font-weight: 700; color: #546A7B; }}
+    .order-footer {{
+      background: #EDF6EA;
+      border: 2.5px solid #7FB069; border-radius: 22px;
+      padding: 18px 24px;
       display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 6px 16px rgba(29,53,87,0.06);
     }}
-    .f-left {{ display: flex; align-items: center; gap: 18px; }}
-    .mini-cov {{
-      width: 78px; height: 79px; border-radius: 8px; overflow: hidden;
-      border: 1.5px solid #D3C8B2; box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    .of-left .tag {{
+      display: inline-block;
+      background: #7FB069; color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 15px;
+      padding: 4px 14px; border-radius: 999px; margin-bottom: 6px;
     }}
-    .mini-cov img {{ width: 100%; height: 100%; object-fit: cover; }}
-    .f-title {{ font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 25px; color: #1D3557; }}
-    .f-sub {{ font-size: 18px; font-weight: 700; color: #4F8339; }}
-    .f-badge {{
-      display: inline-flex; align-items: center; gap: 10px;
-      background: #FFF2E2; border: 2px solid #F4A261; border-radius: 999px;
-      padding: 8px 20px; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 20px; color: #1D3557;
+    .of-left .auth {{
+      font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 22px; color: #1D3557;
     }}
+    .of-right {{
+      display: flex; flex-direction: column; gap: 6px; align-items: flex-end;
+    }}
+    .c-row {{
+      display: inline-flex; align-items: center; gap: 9px;
+      font-size: 19px; font-weight: 800; color: #1D3557;
+    }}
+    .c-ico {{ width: 22px; height: 22px; flex-shrink: 0; }}
     </style></head><body>
     <div class="canvas">
-      <div class="eyebrow">Peek Inside the Book</div>
-      <div class="headline">Arabic Phrases &amp; <span>Read-Aloud Rhymes</span></div>
-      <div class="sub">Real double-page spreads painted in warm watercolor</div>
-      <div class="book-open">
-        <img src="{sp1_uri}" alt="Assalamu Alaikum Spread"/>
-        <div class="gutter-shadow"></div>
-      </div>
-      <div class="words-title">Words your little one will practice every day:</div>
-      <div class="words-grid">
-        <div class="wcard marigold">
-          <div><div class="en">Bismillah</div><div class="mean">Before eating or starting</div></div>
-          <div class="ar" dir="rtl">بِسْمِ اللَّهِ</div>
-        </div>
-        <div class="wcard sage">
-          <div><div class="en">Alhamdulillah</div><div class="mean">Saying thank You to Allah</div></div>
-          <div class="ar" dir="rtl">الْحَمْدُ لِلَّهِ</div>
-        </div>
-        <div class="wcard">
-          <div><div class="en">SubhanAllah</div><div class="mean">Admiring Allah's creation</div></div>
-          <div class="ar" dir="rtl">سُبْحَانَ اللَّهِ</div>
-        </div>
-        <div class="wcard marigold">
-          <div><div class="en">Allahu Akbar</div><div class="mean">Remembering Allah's greatness</div></div>
-          <div class="ar" dir="rtl">اللَّهُ أَكْبَرُ</div>
-        </div>
-      </div>
-      <div class="footer">
-        <div class="f-left">
-          <div class="mini-cov"><img src="{fc_uri}" alt="Cover"/></div>
-          <div>
-            <div class="f-title">My First Words of Sunnah</div>
-            <div class="f-sub">28 Full-Color Pages • Ages 2–4 • Paperback &amp; eBook</div>
+      <div class="hero">
+        <div class="hero-left">
+          <div class="eyebrow">
+            <div style="width:22px;height:22px;">{CRESCENT_SPROUT_SVG}</div>
+            <span>Qamar Kids • Tiny Believers Book 1</span>
+          </div>
+          <div class="hero-h">My First Words<br>of <span>Sunnah</span></div>
+          <div class="hero-sub">28-Page Full-Color Keepsake • Ages 2–4</div>
+          <div class="price-card">
+            <div class="p-col">
+              <div class="p-lbl">Paperback</div>
+              <div class="p-val"><span>₹299</span> / $9.99</div>
+            </div>
+            <div class="p-div"></div>
+            <div class="p-col ebook">
+              <div class="p-lbl">Digital eBook</div>
+              <div class="p-val"><span>₹149</span> / $2.99</div>
+            </div>
           </div>
         </div>
-        <div class="f-badge">
-          <div style="width:26px;height:26px;">{CRESCENT_SPROUT_SVG}</div>
-          <span>Qamar Kids</span>
+        <div class="book-wrap">
+          <div class="book-shadow"></div>
+          <div class="book-mockup"><img src="{fc_uri}" alt="My First Words of Sunnah Paperback"/></div>
+        </div>
+      </div>
+
+      <div class="body-area">
+        <div>
+          <div class="sec-hdr">
+            <span>Why Parents &amp; Toddlers Love It</span>
+            <span class="isbn">ISBN 978-93-346-6494-2</span>
+          </div>
+          <div class="feat-grid">
+            <div class="fcard marigold">
+              <div class="chk">{CHECK_SVG}</div>
+              <div><div class="ft">11 Sunnah Phrases</div><div class="fs">Arabic, phonetics &amp; rhymes</div></div>
+            </div>
+            <div class="fcard">
+              <div class="chk">{CHECK_SVG}</div>
+              <div><div class="ft">100% Halal Art</div><div class="fs">Back-view watercolor scenes</div></div>
+            </div>
+            <div class="fcard teal">
+              <div class="chk">{CHECK_SVG}</div>
+              <div><div class="ft">Authentic Sources</div><div class="fs">Quran &amp; Sahih Hadith notes</div></div>
+            </div>
+            <div class="fcard marigold">
+              <div class="chk">{CHECK_SVG}</div>
+              <div><div class="ft">8.5" × 8.5" Trim</div><div class="fs">Morning-to-bedtime routine</div></div>
+            </div>
+          </div>
+
+          <div class="avail-box">
+            <div class="avail-lbl">Available Online For Orders</div>
+            <div class="platforms">
+              <div class="plat">
+                <div class="plat-ico">{amazon_svg}</div>
+                <div><div class="plat-name">Amazon KDP</div><div class="plat-sub">Paperback &amp; Kindle</div></div>
+              </div>
+              <div class="plat">
+                <div class="plat-ico">{gplay_svg}</div>
+                <div><div class="plat-name">Google Play</div><div class="plat-sub">Books eBook</div></div>
+              </div>
+              <div class="plat">
+                <div class="plat-ico">{ingram_svg}</div>
+                <div><div class="plat-name">IngramSpark</div><div class="plat-sub">Global Print</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-footer">
+          <div class="of-left">
+            <div class="tag">Order Direct • Bulk &amp; Gift Inquiries</div>
+            <div class="auth">J. Mohamed Ibrahim (Author) – Qamar Kids</div>
+          </div>
+          <div class="of-right">
+            <div class="c-row"><div class="c-ico">{phone_svg}</div><span>(+91) 6369718561</span></div>
+            <div class="c-row"><div class="c-ico">{mail_svg}</div><span>ibrahimrasith@gmail.com</span></div>
+          </div>
         </div>
       </div>
     </div></body></html>"""
-    render_banner(html_str, HERE / "promo_02_inside_peek_spread.png", tmp_root)
+    render_banner(html_str, HERE / "promo_02_book_selling_promo.png", tmp_root)
 
 
 def build_promo_03_parent_trust(tmp_root: Path) -> None:
@@ -512,8 +652,11 @@ def main() -> None:
     tmp_root = BOOK_ROOT / "_tmp_build"
     tmp_root.mkdir(parents=True, exist_ok=True)
     try:
+        if "--only-p2" in sys.argv:
+            build_promo_02_book_selling(tmp_root)
+            return
         build_promo_01_launch(tmp_root)
-        build_promo_02_peek_inside(tmp_root)
+        build_promo_02_book_selling(tmp_root)
         build_promo_03_parent_trust(tmp_root)
     finally:
         shutil.rmtree(tmp_root, ignore_errors=True)
