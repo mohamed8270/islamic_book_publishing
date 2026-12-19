@@ -853,7 +853,9 @@ def build_page_01_title() -> None:
     render_html_to_png(html_str, PAGE_W, PAGE_H, INTERIOR_DIR / "page_01_title.png")
 
 
-def build_page_02_copyright() -> None:
+def build_page_02_copyright(include_google_play: bool = True) -> None:
+    ggkey_line = f"<p><strong>Google Play eBook ID:</strong> {GOOGLE_PLAY_ID}</p>" if include_google_play else ""
+    out_file = INTERIOR_DIR / ("page_02_copyright.png" if include_google_play else "page_02_copyright_kdp.png")
     html_str = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
     {font_face_css()}
     .page {{
@@ -908,12 +910,12 @@ def build_page_02_copyright() -> None:
         <p class="gap">Copyright © 2026 {AUTHOR_NAME} (Qamar Kids). All rights reserved.</p>
         <p>No part of this book may be reproduced, stored in a retrieval system, or transmitted in any form or by any means without prior written permission.</p>
         <p class="gap"><strong>ISBN (Paperback):</strong> {ISBN_HYPHENATED}</p>
-        <p><strong>Google Play eBook ID:</strong> {GOOGLE_PLAY_ID}</p>
+        {ggkey_line}
         <p>First Edition (2026) &nbsp;•&nbsp; Language: English &nbsp;•&nbsp; Paperback &amp; eBook</p>
       </div>
       <div class="pnum">2</div>
     </div></body></html>"""
-    render_html_to_png(html_str, PAGE_W, PAGE_H, INTERIOR_DIR / "page_02_copyright.png")
+    render_html_to_png(html_str, PAGE_W, PAGE_H, out_file)
 
 
 def build_page_03_welcome() -> None:
@@ -1372,7 +1374,8 @@ def assemble_pdfs(spread_paths: list[Path], all_real: bool) -> None:
         page.insert_image(fitz.Rect(0, 0, pt_w, pt_h), filename=str(img_path))
 
     add_single_page(INTERIOR_DIR / "page_01_title.png")
-    add_single_page(INTERIOR_DIR / "page_02_copyright.png")
+    kdp_p2 = INTERIOR_DIR / "page_02_copyright_kdp.png"
+    add_single_page(kdp_p2 if kdp_p2.exists() else INTERIOR_DIR / "page_02_copyright.png")
     add_single_page(INTERIOR_DIR / "page_03_welcome.png")
 
     import io
@@ -1455,6 +1458,37 @@ def assemble_pdfs(spread_paths: list[Path], all_real: bool) -> None:
 
         ddoc.save(PRINT_DIR / "GGKEY9GR4UBAK32P_digital_8.5x8.5_no_bleed.pdf", deflate=True)
         ddoc.close()
+
+        # 5. Amazon KDP eBook / Kindle Create No-Bleed 8.5" x 8.5" PDF (NO GGKEY)
+        if kdp_p2.exists():
+            kdoc = fitz.open()
+
+            def add_trimmed_kdp(im_obj: Image.Image, is_right: bool) -> None:
+                crop_box = (0, 38, 2550, 2588) if is_right else (38, 38, 2588, 2588)
+                trimmed = im_obj.crop(crop_box)
+                buf = io.BytesIO()
+                trimmed.save(buf, format="JPEG", quality=92, dpi=(300, 300))
+                p = kdoc.new_page(width=dig_pt, height=dig_pt)
+                p.insert_image(fitz.Rect(0, 0, dig_pt, dig_pt), stream=buf.getvalue())
+
+            for ppath, is_r in [
+                (INTERIOR_DIR / "page_01_title.png", True),
+                (kdp_p2, False),
+                (INTERIOR_DIR / "page_03_welcome.png", True),
+            ]:
+                add_trimmed_kdp(Image.open(ppath).convert("RGB"), is_r)
+            for sp in spread_paths:
+                sp_im = Image.open(sp).convert("RGB")
+                add_trimmed_kdp(sp_im.crop((0, 0, PAGE_W, PAGE_H)), False)
+                add_trimmed_kdp(sp_im.crop((SPREAD_W - PAGE_W, 0, SPREAD_W, PAGE_H)), True)
+            for ppath, is_r in [
+                (INTERIOR_DIR / "page_26_review.png", False),
+                (INTERIOR_DIR / "page_27_parent_notes.png", True),
+                (INTERIOR_DIR / "page_28_back_page.png", False),
+            ]:
+                add_trimmed_kdp(Image.open(ppath).convert("RGB"), is_r)
+            kdoc.save(PRINT_DIR / "book_1_ebook_kdp_8.5x8.5_no_bleed.pdf", deflate=True)
+            kdoc.close()
     print(f"Saved PDFs to {PRINT_DIR} (all_real={all_real})")
 
 
@@ -1463,6 +1497,18 @@ def main() -> None:
 
     ensure_fonts()
     tmp_root = ROOT / "_tmp_build"
+    if "--kdp-no-ggkey" in sys.argv:
+        print("Building KDP-only Page 2 (no GGKEY) and updating KDP Print & eBook PDFs...")
+        tmp_root.mkdir(parents=True, exist_ok=True)
+        tempfile.tempdir = str(tmp_root)
+        try:
+            build_page_02_copyright(include_google_play=False)
+            spread_paths = [INTERIOR_DIR / f"{sp['slug']}.png" for sp in SPREADS]
+            assemble_pdfs(spread_paths, all_real=True)
+        finally:
+            shutil.rmtree(tmp_root, ignore_errors=True)
+        print("Done (--kdp-no-ggkey)!")
+        return
     if "--update-review-fixes" in sys.argv:
         print("Updating Page 2 (Verso), Spread 11, Page 27, and Print/Digital PDFs...")
         tmp_root.mkdir(parents=True, exist_ok=True)
@@ -1498,7 +1544,8 @@ def main() -> None:
 
         print("Building front & back matter...")
         build_page_01_title()
-        build_page_02_copyright()
+        build_page_02_copyright(include_google_play=True)
+        build_page_02_copyright(include_google_play=False)
         build_page_03_welcome()
         build_page_26_review()
         build_page_27_parent_notes()
