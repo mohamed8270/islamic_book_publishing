@@ -361,15 +361,15 @@ def build_promo_03_book_selling(tmp_root: Path) -> None:
     /* Cylindrical 3D Podium */
     .podium {{
       position: absolute; top: 372px; left: 50%; transform: translateX(-50%);
-      width: 790px; height: 510px; z-index: 3;
-      border-radius: 395px / 68px;
+      width: 860px; height: 555px; z-index: 3;
+      border-radius: 430px / 70px;
       background: linear-gradient(90deg, #2D4D33 0%, #588656 26%, #6B9A66 48%, #477149 76%, #24402A 100%);
       box-shadow: 0 -8px 28px rgba(0,0,0,0.20), inset 0 10px 26px rgba(255,248,231,0.16);
       display: flex; flex-direction: column; align-items: center;
-      padding-top: 76px;
+      padding-top: 66px;
     }}
     .podium-top {{
-      position: absolute; top: 0; left: 0; width: 790px; height: 132px;
+      position: absolute; top: 0; left: 0; width: 860px; height: 132px;
       border-radius: 50%;
       background: radial-gradient(ellipse at 50% 45%, #79AA72 0%, #578556 68%, #426B44 100%);
       border-bottom: 2px solid rgba(255,248,231,0.22);
@@ -377,7 +377,7 @@ def build_promo_03_book_selling(tmp_root: Path) -> None:
     }}
     .podium-content {{
       position: relative; z-index: 4;
-      width: 700px; display: flex; flex-direction: column; align-items: center;
+      width: 820px; display: flex; flex-direction: column; align-items: center;
       text-align: center;
     }}
 
@@ -404,33 +404,33 @@ def build_promo_03_book_selling(tmp_root: Path) -> None:
     .price-ebook {{ font-size: 17px; font-weight: 800; color: #DFECD9; margin-top: 2px; }}
 
     .feat-line {{
-      font-size: 20px; font-weight: 800; color: #FFF8E7;
-      line-height: 1.35; margin-bottom: 12px;
+      font-size: 23px; font-weight: 800; color: #FFF8E7;
+      line-height: 1.38; margin-bottom: 16px;
     }}
     .feat-line span {{ color: #F9D29D; }}
 
-    .author-label {{ font-size: 16px; font-weight: 700; color: #DFECD9; margin-bottom: 5px; }}
+    .author-label {{ font-size: 19px; font-weight: 700; color: #DFECD9; margin-bottom: 6px; }}
     .author-pill {{
       background: rgba(29, 53, 87, 0.72);
       border: 1.5px solid rgba(244, 162, 97, 0.75);
       border-radius: 999px;
-      padding: 7px 26px;
-      font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 25px; color: #FFFFFF;
-      margin-bottom: 6px;
+      padding: 8px 30px;
+      font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 29px; color: #FFFFFF;
+      margin-bottom: 8px;
     }}
-    .author-sub {{ font-size: 16px; font-weight: 700; font-style: italic; color: #E4F0DF; margin-bottom: 12px; }}
+    .author-sub {{ font-size: 19px; font-weight: 700; font-style: italic; color: #E4F0DF; margin-bottom: 16px; }}
 
     .plat-row {{
-      display: flex; align-items: center; justify-content: center; gap: 14px;
+      display: flex; align-items: center; justify-content: center; gap: 16px;
     }}
     .plat-chip {{
-      display: inline-flex; align-items: center; gap: 8px;
+      display: inline-flex; align-items: center; gap: 9px;
       background: rgba(255, 248, 231, 0.14);
       border: 1.5px solid rgba(255, 248, 231, 0.35);
-      border-radius: 999px; padding: 6px 14px;
-      font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 16px; color: #FFFFFF;
+      border-radius: 999px; padding: 8px 18px;
+      font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 19px; color: #FFFFFF;
     }}
-    .plat-ico {{ width: 24px; height: 24px; flex-shrink: 0; }}
+    .plat-ico {{ width: 28px; height: 28px; flex-shrink: 0; }}
 
     /* Bottom Deep Navy Contact Strip */
     .bottom-bar {{
