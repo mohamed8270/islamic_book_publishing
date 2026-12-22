@@ -10,12 +10,12 @@
   - Double-Page Spread: `17.25" × 8.75"` (`5175 × 2625 px`)
   - Safe Text Zone: Keep all text at least `0.5"` from outer edges and `0.6"` from the center gutter.
 
-## Locked Brand & Art Direction
-- **Palette:** Warm Buttercream (`#FAF5E6` / `#FFF8E7`), Leafy Sage (`#7FB069`), Sunny Marigold (`#F4A261`), Soft Sky Teal (`#4EA8DE`), Deep Navy (`#1D3557`).
+## Locked Brand & Art Direction ("Serene Twilight & Lantern Amber")
+- **Palette:** Moonlight Ivory (`#FAF7EE`), Dusk Periwinkle (`#5B8FB9`), Soft Lavender (`#8E7DBE`), Cool Eucalyptus (`#4E8078`), Lantern Amber (`#E8A85A`), Midnight Indigo (`#162647`).
 - **Typography:** `Fredoka` (Titles/Headers), `Nunito` (Rhymes/Body), `Amiri` (Arabic with full *harakat*).
 - **Strict Halal Visual Direction:** **100% pure scenic nature** — zero human figures, zero animals or birds with faces, zero musical instruments, zero depiction of Allah or Angels.
 - **Master Illustration Style Suffix:**
-  > Soft children's picture book illustration in warm watercolor and gouache on textured cream paper (#FFF8E7), serene and cozy bedtime storybook atmosphere. Palette of warm buttercream, leafy sage green (#7FB069), sunny marigold (#F4A261), soft sky teal (#4EA8DE), and deep navy accents (#1D3557). 100% pure scenic landscape with zero human figures, zero animals, no faces, no text, no letters, no watermarks. 16:9 wide double-page spread with clean open warm buttercream left half (plus delicate bottom-left olive leaf wisps) fading softly into full-bleed watercolor scenery on the right half.
+  > Soft children's picture book illustration in warm watercolor and gouache on textured moonlight ivory paper (#FAF7EE), serene and cozy twilight-to-starlight bedtime storybook atmosphere. Palette of moonlight ivory (#FAF7EE), dusk periwinkle (#5B8FB9), soft lavender mist (#8E7DBE), cool eucalyptus green (#4E8078), lantern amber (#E8A85A), and midnight indigo accents (#162647). 100% pure scenic landscape with zero human figures, zero animals, no faces, no text, no letters, no watermarks. 16:9 wide double-page spread with clean open moonlight ivory left half (plus delicate bottom-left eucalyptus leaf wisps) fading softly into full-bleed watercolor scenery on the right half.
 
 ---
 
@@ -27,17 +27,22 @@
   - Title: `Allah Made Everything Around Me`
   - Subtitle: `A Soothing Bedtime Journey Through Creation`
   - Bottom: `Qamar Kids`
-  - **Art Prompt (`1:1`):** A delicate symmetrical watercolor botanical wreath of olive branches, tiny marigold blossoms, gentle rolling hills, soft ocean wave swirls at the bottom, and a golden crescent moon with two twinkling stars at the top on warm buttercream textured paper, open empty center for title typography, zero people, zero animals, no text.
+  - **Art Prompt (`1:1`):** A delicate symmetrical watercolor botanical wreath of cool eucalyptus branches, tiny lantern-amber and soft-lavender blossoms, gentle dusk-periwinkle waves at the bottom, and a glowing amber crescent moon with two twinkling stars at the top on moonlight ivory textured paper (#FAF7EE), open empty center for title typography, zero people, zero animals, no text.
 
-- **Page 2 (Left) — Copyright & Ownership Page**
+- **Page 2 (Left) — Copyright & Ownership Page (Platform-Neutral / RRRNA Ready)**
   - Ownership Box: `This book belongs to: ____________________`
   - Copyright Block:
-    - `Allah Made Everything Around Me — Tiny Believers Series, Book 2`
-    - `Copyright © 2026 Qamar Kids. All rights reserved.`
-    - `Published by Qamar Kids. No part of this book may be reproduced, stored, or transmitted without prior written permission.`
-    - `ISBN: [Insert Your Approved ISBN]`
-    - `Google Play Book Number: [Insert GGKEY When Assigned]`
-    - `Printed via Amazon KDP & IngramSpark • First Edition (2026)`
+    - `Allah Made Everything Around Me`
+    - `A Soothing Bedtime Journey Through Creation`
+    - `Tiny Believers Series, Book 2`
+    - `Author: Mohamed Ibrahim`
+    - `Published by: Qamar Kids`
+    - `Madurai, Tamil Nadu, India`
+    - `Copyright © 2026 Mohamed Ibrahim (Qamar Kids). All rights reserved.`
+    - `No part of this book may be reproduced, stored, or transmitted without prior written permission.`
+    - `ISBN (Paperback): [Pending — Application 69637|ISBN|2026|A]`
+    - `Google Play eBook ID: [Pending]`
+    - `First Edition (2026) • Language: English • Paperback & eBook`
 
 - **Page 3 (Right) — Welcome Page**
   - Heading: `Look Around Before You Sleep!`
@@ -46,7 +51,7 @@
     > From gentle rain to silver light,
     > Look all around at what you see—
     > Allah made it all for you and me!
-  - **Art Prompt (`1:1`):** A cozy arched wooden window overlooking a peaceful twilight garden with glowing marigold sunset hills, swaying olive trees, and soft buttercream watercolor wash in the upper-left for poem text, zero people, zero animals, no text.
+  - **Art Prompt (`1:1`):** A cozy arched wooden window overlooking a peaceful twilight garden with glowing lantern-amber hills, lavender clouds, swaying eucalyptus trees, and soft moonlight ivory watercolor wash in the upper-left for poem text, zero people, zero animals, no text.
 
 ---
 
@@ -59,7 +64,7 @@
      > And chases sleepy clouds away.
      > Who made the sun shine bright and tall?
      > **Al-Khaliq**—Allah made it all!
-   - **Art Prompt:** Golden sunrise glowing softly over gentle sage-green hills and a calm meadow dotted with tiny marigold wildflowers, soft buttercream sky transitioning to warm amber rays.
+   - **Art Prompt:** Lantern-amber sunrise glowing softly over gentle eucalyptus-green hills and a calm meadow dotted with tiny amber wildflowers, soft moonlight ivory sky transitioning to warm golden rays.
 
 2. **Spread 2 (Pages 6–7) — Gentle Breeze (*Ar-Rahman*)**
    - **Word Badge:** **الرَّحْمَٰنُ** | *Ar-Rahman* (*Ar-Rah-maan*) — *"The Most Merciful"*
@@ -68,7 +73,7 @@
      > And makes the tall green grasses bow.
      > Who sends the wind across the land?
      > **Ar-Rahman** with His gentle hand!
-   - **Art Prompt:** Flowing watercolor wind ribbons drifting softly across a meadow of swaying wheat, sage grass, and drifting olive leaves under a pastel sky-teal sky.
+   - **Art Prompt:** Flowing watercolor wind ribbons drifting softly across a meadow of swaying tall grass, cool eucalyptus leaves, and drifting lavender petals under a pastel dusk-periwinkle sky.
 
 3. **Spread 3 (Pages 8–9) — Soft Rain (*Alhamdulillah*)**
    - **Word Badge:** **الْحَمْدُ لِلَّهِ** | *Alhamdulillah* (*Al-ham-du-lil-laah*) — *"All praise and thanks to Allah"*
@@ -77,7 +82,7 @@
      > To water thirsty roots with love.
      > For every cloud and drop of rain,
      > **"Alhamdulillah!"** we say again!
-   - **Art Prompt:** Fluffy pastel sky-teal rain clouds pouring gentle shimmering watercolor raindrops onto tiny green sprouts and dark rich soil with a faint pastel rainbow mist.
+   - **Art Prompt:** Fluffy dusk-periwinkle rain clouds pouring gentle shimmering watercolor raindrops onto tiny eucalyptus sprouts and rich earth with a faint lavender-and-amber mist.
 
 4. **Spread 4 (Pages 10–11) — Tall Trees & Sweet Dates (*Al-Bari*)**
    - **Word Badge:** **الْبَارِئُ** | *Al-Bari* (*Al-Baa-ri'*) — *"The Maker of Order"*
@@ -86,16 +91,16 @@
      > With shady branches bending low.
      > Sweet dates and figs hang ripe and free—
      > Who grew each tiny seed to tree?
-   - **Art Prompt:** A peaceful sunlit oasis grove with graceful date palms laden with golden-brown dates and leafy sage-green olive trees beside a crystal garden stream.
+   - **Art Prompt:** A peaceful sunlit oasis grove with graceful date palms laden with amber dates and cool eucalyptus & olive trees beside a crystal garden stream.
 
 5. **Spread 5 (Pages 12–13) — Colorful Flowers (*Al-Musawwir*)**
    - **Word Badge:** **الْمُصَوِّرُ** | *Al-Musawwir* (*Al-Mu-saw-wir*) — *"The Fashioner of Beauty"*
    - **Rhyme:**
-     > Bright marigold petals, teal and gold,
+     > Bright lavender petals, blue and gold,
      > Like tiny gifts that soft unfold.
      > Each leaf and bloom, each gentle hue—
      > **Al-Musawwir** painted them for you!
-   - **Art Prompt:** A lush botanical garden path lined with sunny marigold blossoms, sky-teal bluebells, and sage fern leaves bathed in soft afternoon light.
+   - **Art Prompt:** A lush botanical garden path lined with soft lavender blossoms, dusk-periwinkle bluebells, lantern-amber wildflowers, and cool eucalyptus fern leaves bathed in soft afternoon light.
 
 6. **Spread 6 (Pages 14–15) — Towering Mountains (*Allahu Akbar*)**
    - **Word Badge:** **اللَّهُ أَكْبَرُ** | *Allahu Akbar* (*Al-laa-hu Ak-bar*) — *"Allah is the Greatest"*
@@ -104,7 +109,7 @@
      > Standing steady, strong, and high.
      > Beside their peaks so tall and grand,
      > **"Allahu Akbar!"** across the land!
-   - **Art Prompt:** Majestic layered watercolor mountains in soft sage, misty teal, and warm sandstone with snow-dusted peaks and gentle floating clouds.
+   - **Art Prompt:** Majestic layered watercolor mountains in cool eucalyptus, misty dusk periwinkle, and warm amber sandstone with snow-dusted peaks and gentle floating lavender-tinted clouds.
 
 7. **Spread 7 (Pages 16–17) — Deep Blue Ocean (*SubhanAllah*)**
    - **Word Badge:** **سُبْحَانَ اللَّهِ** | *SubhanAllah* (*Sub-haa-nal-laah*) — *"Glory be to Allah"*
@@ -113,7 +118,7 @@
      > With foamy sparkles all about.
      > Who keeps the mighty seas in place?
      > **"SubhanAllah!"** — what endless grace!
-   - **Art Prompt:** Calm, rhythmic sky-teal and deep-navy ocean waves curling gently onto a warm cream sandy shore dotted with smooth seashells and sea-foam sparkles (zero fish/animals with faces).
+   - **Art Prompt:** Calm, rhythmic dusk-periwinkle and midnight-indigo ocean waves curling gently onto a moonlight ivory sandy shore dotted with smooth seashells and amber-lit sea-foam sparkles (zero fish/animals with faces).
 
 8. **Spread 8 (Pages 18–19) — Golden Sunset (*Al-Latif*)**
    - **Word Badge:** **اللَّطِيفُ** | *Al-Latif* (*Al-La-teef*) — *"The Most Gentle"*
@@ -122,7 +127,7 @@
      > As sleepy breezes whisper by.
      > The day slows down in rosy gold—
      > **Al-Latif** wraps the world to hold.
-   - **Art Prompt:** A tranquil golden-hour horizon where sunny marigold and soft rose clouds reflect across a still mirror lake framed by dark sage silhouettes of olive branches.
+   - **Art Prompt:** A tranquil golden-hour horizon where lantern-amber and soft-lavender clouds reflect across a still mirror lake framed by deep eucalyptus silhouettes of hanging branches.
 
 9. **Spread 9 (Pages 20–21) — Velvet Twilight (*Al-Wasi*)**
    - **Word Badge:** **الْوَاسِعُ** | *Al-Wasi* (*Al-Waa-si'*) — *"The All-Encompassing"*
@@ -131,7 +136,7 @@
      > A quiet hush the garden fills.
      > Wide is the sky from east to west—
      > **Al-Wasi** gives the world its rest.
-   - **Art Prompt:** Deep twilight sky transitioning from soft teal to deep navy over quiet rolling meadows, with warm golden firefly-like lantern glow dots among olive bushes (no insects).
+   - **Art Prompt:** Deep twilight sky transitioning from soft lavender and dusk periwinkle to midnight indigo over quiet rolling meadows, with warm lantern-amber glow dots among eucalyptus bushes (no insects).
 
 10. **Spread 10 (Pages 22–23) — Crescent Moon & Stars (*An-Nur*)**
     - **Word Badge:** **النُّورُ** | *An-Nur* (*An-Noor*) — *"The Light"*
@@ -140,7 +145,7 @@
       > With silver stars across the sky.
       > Who lit the night so calm and bright?
       > Allah fills the dark with gentle light!
-    - **Art Prompt:** A luminous deep-navy night sky featuring a radiant golden watercolor crescent moon (*Qamar*) surrounded by shimmering stars above peaceful silhouettes of mountain peaks and olive trees.
+    - **Art Prompt:** A luminous midnight-indigo (#162647) night sky featuring a radiant lantern-amber watercolor crescent moon (*Qamar*) surrounded by shimmering silver-ivory stars above peaceful silhouettes of mountain peaks and eucalyptus trees.
 
 11. **Spread 11 (Pages 24–25) — Safe Under Allah's Care (*Al-Hafiz*)**
     - **Word Badge:** **الْحَفِيظُ** | *Al-Hafiz* (*Al-Ha-feez*) — *"The Protector"*
@@ -149,7 +154,7 @@
       > Allah is near, right where you are.
       > From morning sun to bedtime night,
       > **Al-Hafiz** keeps you safe and tight.
-    - **Art Prompt:** A serene, cozy nursery window at night with soft sheer sage curtains billowing gently, a warm glowing brass lantern on the sill, and the golden crescent moon & stars shining peacefully outside over a dark starry sky.
+    - **Art Prompt:** A serene, cozy nursery window at night with soft sheer eucalyptus-and-lavender curtains billowing gently, a warm glowing lantern-amber brass lamp on the sill, and the golden crescent moon & stars shining peacefully outside over a midnight-indigo starry sky.
 
 ---
 
